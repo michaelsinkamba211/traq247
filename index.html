@@ -5,7 +5,7 @@
 
   <script>
     try {
-      var t = localStorage.getItem('traq-theme'); if (t !== 'light') t = 'dark';
+      var t = localStorage.getItem('traq-theme'); if (t !== 'dark') t = 'light';
       document.documentElement.classList.toggle('dark', t === 'dark');
     } catch (e) { }
   </script>

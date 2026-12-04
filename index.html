@@ -3,6 +3,7 @@
 
 <head>
 
+  <!-- Apply the saved theme BEFORE the page paints (no flash). Light is the default. -->
   <script>
     try {
       var t = localStorage.getItem('traq-theme'); if (t !== 'dark') t = 'light';
@@ -22,16 +23,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0090d6" />
+  <meta name="application-name" content="Traq247" />
 
-  <title>ABSL | Fleet Tracking, Asset Tagging &amp; Breathalysers in Zambia – Traq247</title>
+  <title>Traq247 | GPS Fleet Management &amp; Vehicle Tracking in Zambia</title>
   <meta name="description"
-    content="Akiwe Business Solutions Limited (ABSL) is a Zambian telematics provider. Traq247 GPS fleet management and vehicle tracking, asset verification and tagging, and alcohol breathalysers for businesses." />
+    content="Traq247 is a GPS fleet management and vehicle tracking platform for web and Android. Track vehicles in real time, monitor driver behaviour, get alerts and reports. A product of Akiwe Business Solutions Limited, Zambia." />
   <meta name="keywords"
-    content="fleet management Zambia, GPS tracking Zambia, vehicle tracking Lusaka, Traq247, asset tagging, asset verification, alcohol breathalysers Zambia, telematics, IoT, ABSL, Akiwe Business Solutions" />
+    content="Traq247, fleet management Zambia, GPS vehicle tracking Zambia, vehicle tracking Lusaka, fleet tracking software, driver behaviour monitoring, fuel monitoring, video telematics, Akiwe Business Solutions" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Akiwe Business Solutions Limited" />
-  <!-- TODO: change to your real domain -->
-  <link rel="canonical" href="https://akiwebsl.co.zm/" />
+
+  <!--
+    SITE URL: set VITE_SITE_URL in your .env / .env.production, e.g.
+      VITE_SITE_URL=https://www.your-traq247-domain.com      (no trailing slash)
+    Vite replaces every %VITE_SITE_URL% below at build time. Link previews need ABSOLUTE urls.
+  -->
+  <link rel="canonical" href="%VITE_SITE_URL%/" />
 
   <!-- Fonts: Poppins (loaded here so it starts early; remove the @import from index.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,34 +55,57 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
   <link rel="manifest" href="/favicon_io/site.webmanifest" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="ABSL | Fleet Tracking, Asset Tagging &amp; Breathalysers – Traq247" />
-  <meta property="og:description"
-    content="Zambian-owned telematics and tagging solutions. Track vehicles and assets in real time with Traq247, verify and tag fixed assets, and improve workplace safety." />
-  <meta property="og:image" content="https://akiwebsl.co.zm/logo/logo-file.png" />
-  <meta property="og:url" content="https://akiwebsl.co.zm/" />
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram...) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Akiwe Business Solutions Limited" />
+  <meta property="og:site_name" content="Traq247" />
   <meta property="og:locale" content="en_ZM" />
+  <meta property="og:url" content="%VITE_SITE_URL%/" />
+  <meta property="og:title" content="Traq247 | GPS Fleet Management &amp; Vehicle Tracking in Zambia" />
+  <meta property="og:description"
+    content="Track vehicles in real time, monitor driver behaviour and get instant alerts with Traq247, on the web and Android. A product of Akiwe Business Solutions Limited." />
+  <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+  <meta property="og:image:secure_url" content="%VITE_SITE_URL%/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Traq247 GPS fleet management and vehicle tracking, a product of Akiwe Business Solutions Limited" />
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ABSL | Fleet Tracking, Asset Tagging &amp; Breathalysers – Traq247" />
+  <meta name="twitter:title" content="Traq247 | GPS Fleet Management &amp; Vehicle Tracking in Zambia" />
   <meta name="twitter:description"
-    content="Zambian-owned telematics and tagging solutions. Real-time GPS fleet tracking with Traq247." />
-  <meta name="twitter:image" content="https://akiwebsl.co.zm/logo/logo-file.png" />
+    content="Real-time GPS fleet tracking on web and Android. A product of Akiwe Business Solutions Limited." />
+  <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Traq247 GPS fleet management and vehicle tracking" />
 
-  <!-- Structured data -->
+  <!-- Structured data: the product -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "SoftwareApplication",
+    "name": "Traq247",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Android",
+    "url": "%VITE_SITE_URL%/",
+    "image": "%VITE_SITE_URL%/og-image.jpg",
+    "description": "GPS fleet management and vehicle tracking platform with real-time tracking, driver behaviour alerts, playback and reports, fuel and maintenance monitoring, temperature sensors and video telematics.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Akiwe Business Solutions Limited",
+      "alternateName": "ABSL"
+    }
+  }
+  </script>
+
+  <!-- Structured data: the company behind it -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
     "name": "Akiwe Business Solutions Limited",
     "alternateName": "ABSL",
     "url": "https://akiwebsl.co.zm/",
-    "logo": "https://akiwebsl.co.zm/logo/logo-file.png.png",
-    "image": "https://akiwebsl.co.zm/logo/logo-file.png",
-    "description": "Zambian-owned telematics and tagging solutions provider offering GPS fleet management and tracking (Traq247), asset verification and tagging, and alcohol breathalysers.",
+    "logo": "%VITE_SITE_URL%/logo/logo-file.png",
     "foundingDate": "2018",
     "email": "info@akiwebsl.co.zm",
     "telephone": "+260760511927",
@@ -85,7 +115,6 @@
       "addressLocality": "Lusaka",
       "addressCountry": "ZM"
     },
-    "areaServed": "Africa",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer support",
@@ -93,18 +122,6 @@
       "email": "info@akiwebsl.co.zm",
       "availableLanguage": "English"
     }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Traq247",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, Android",
-    "url": "https://traq247.akiwebsl.co.zm",
-    "publisher": { "@type": "Organization", "name": "Akiwe Business Solutions Limited" },
-    "description": "Web and Android fleet management and GPS tracking system with real-time tracking, driver behaviour alerts, reports, fuel monitoring and video telematics."
   }
   </script>
 
@@ -122,10 +139,10 @@
     });
   </script>
   -->
-  <script type="module" crossorigin src="/assets/index-UPE402gL.js"></script>
+  <script type="module" crossorigin src="/assets/index-KBGbGbDP.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/react-vendor-ApUyUN3z.js">
   <link rel="modulepreload" crossorigin href="/assets/motion-gA8NkbJ4.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-CJpI2LMW.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-D5kD3veg.css">
   <link rel="stylesheet" crossorigin href="/assets/toast-DMOZ4Q4P.css">
 </head>
 
@@ -165,7 +182,7 @@
         }
       }
     </style>
-    <img src="/logo/logo-file.png" alt="ABSL – Akiwe Business Solutions Limited"
+    <img src="/logo/logo-file.png" alt="Traq247"
       style="width:50px;max-width:60vw;height:auto;animation:boot-pulse 1.8s ease-in-out infinite;" />
     <p id="boot-msg" style="margin:18px 0 0;height:14px;font-size:13px;color:#64748b;transition:opacity .25s">
       Connecting to satellites…</p>
@@ -204,7 +221,7 @@
 
   <noscript>
     <div style="padding:24px;font-family:system-ui,sans-serif;text-align:center">
-      Please enable JavaScript to view this site. Contact ABSL on +260 760 511 927 or info@akiwebsl.co.zm.
+      Please enable JavaScript to view Traq247. Contact Akiwe Business Solutions on +260 760 511 927 or info@akiwebsl.co.zm.
     </div>
   </noscript>
 
